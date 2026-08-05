@@ -1166,6 +1166,7 @@ process.stdin.on("end", () => {
     expect(uiP0).toContain("include: ${{ fromJSON(needs.scopes.outputs.ui_p0_matrix) }}");
     expect(uiP0CiMatrix.map((entry) => entry.name)).toEqual([
       "entry-settings",
+      "entry-automations",
       "project-workspace",
       "project-collab",
       "project-runtime",
@@ -1177,11 +1178,11 @@ process.stdin.on("end", () => {
       "ui/app-manual-edit.test.ts",
       "ui/project-management-flows.test.ts",
       "ui/workspace-team-design-system-picker.test.ts",
+      "ui/workspace-keyboard-flows.test.ts",
     ]);
     expect(uiP0Groups["project-workspace"].workers).toBe(1);
     expect(uiP0Groups["project-collab"].files).toEqual([
       "ui/workspace-multi-client-collab.test.ts",
-      "ui/workspace-keyboard-flows.test.ts",
     ]);
     expect(uiP0Groups["project-collab"].workers).toBe(1);
     expect(uiP0Groups["critical-extras"]).toEqual({
